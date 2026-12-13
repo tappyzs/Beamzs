@@ -1,7 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Beamzs – URL shortener</title><link rel="icon" href="https://i.ibb.co/ZzfFMM0F/icon.png"><link rel="stylesheet" href="assets/css/style.css"></head>
 <body data-page="shortener"><script src="assets/js/app.js"></script>
-<main class="tool"><div class="tool-head"><div><h1>URL shortener</h1><p>is.gd, running inside Beamzs.</p></div><div class="actions"><button class="btn" type="button" data-reload>Reload</button><a class="btn primary" href="https://is.gd" target="_blank" rel="noopener">Open in new tab <span data-icon="out"></span></a></div></div>
-<div class="embed fit" style="--h:260px"><iframe src="https://is.gd" title="URL shortener" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe></div>
-<p class="hint">Blank box? is.gd may block embedding. Use Open in new tab. Beamzs never sees your login details.</p></main>
+<main class="tool"><div class="tool-head"><div><h1>URL shortener</h1><p id="svcLine">is.gd, running inside Beamzs.</p></div><div class="actions"><button class="btn" type="button" data-reload>Reload</button><a class="btn primary" id="svcOpen" href="https://is.gd" target="_blank" rel="noopener">Open in new tab <span data-icon="out"></span></a></div></div>
+<div class="pills" id="svcPills"></div>
+<div class="embed fit" style="--h:260px"><iframe id="svcFrame" src="https://is.gd" title="URL shortener" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe></div>
+<p class="hint">Blank box? That one is blocking embedding — try another above, or Open in new tab. Beamzs never sees your login details.</p></main>
+<script>
+(() => {
+  const SVC = [['is.gd','https://is.gd'],['v.gd','https://v.gd'],['TinyURL','https://tinyurl.com'],['gg.gg','https://gg.gg'],['clck.ru','https://clck.ru']];
+  const KEY = 'beamzs_short_svc';
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const $ = id => document.getElementById(id);
+  const pills = $('svcPills');
+  const pick = name => {
+    const svc = SVC.find(s => s[0] === name) || SVC[0];
+    $('svcFrame').src = svc[1];
+    $('svcOpen').href = svc[1];
+    $('svcLine').textContent = svc[0] + ', running inside Beamzs.';
+    ls.set(KEY, svc[0]);
+    pills.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === svc[0]));
+  };
+  pills.innerHTML = SVC.map(([n]) => `<button class="btn" type="button">${n}</button>`).join('');
+  pills.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') pick(e.target.textContent); });
+  pick(ls.get(KEY) || SVC[0][0]);
+})();
+</script>
 </body></html>

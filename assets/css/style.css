@@ -54,3 +54,6 @@ h2{margin:0 0 6px;font:600 19px var(--display)}
 .doc code{font:13px var(--mono);background:var(--raised);padding:1px 5px;border-radius:4px}
 .doc table{border-collapse:collapse;width:100%;max-width:68ch;font-size:14px}.doc th,.doc td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.doc th{color:var(--muted);font-weight:500}
 @media(max-width:720px){.notice{right:16px;flex-direction:column;align-items:flex-start}}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills .btn{padding:7px 12px;font-size:13px}
+.pills .btn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
